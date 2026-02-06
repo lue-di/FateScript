@@ -22,7 +22,7 @@ struct ArcherStackFrame {
 struct ArcherStack {
     size_t SF_max; // StackFrame max size
     ArcherStackFrame* stack_ptr; // Pointer to StackFrame
-    SocketsTable arg_stack;
+
 };
 
 

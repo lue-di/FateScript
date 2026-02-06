@@ -1,29 +1,35 @@
 
-u8: 1byte
 
-u16: 2bytes
+| 范围       | 用途 |
+|------------|----|
+| 0x00–0x3F  | 基础 |
+| 0x20–0x3F  | 跳转 |
+| 0x40–0x5F  | 算术 |
+| 0x60–0x7F  | 类型 |
+| 0x80–0x9F  | 内存 |
+| 0xA0–0xBF  | 调用 |
+| 0xC0–0xFF  | 预留 |
 
-i16: 2bytes signed
 
-
-| Opcode          | Operands | Description                          |
-|-----------------|----------|--------------------------------------|
-| OP_NEWSF        | —        | Create a new stack frame             |
-| OP_ENDOF        | —        | End / destroy current stack frame    |
-| OP_POP          | —        | Pop the top value from stack         |
-| OP_DUP          | —        | Duplicate the top value on stack     |
-| OP_PUSH_I0      | —        | Push integer constant 0              |
-| OP_PUSH_I1      | —        | Push integer constant 1              |
-| OP_PUSH_CONST   | u16      | Push constant from constant pool     |
-| OP_LOAD_LOCAL   | u8       | Load local variable onto stack       |
-| OP_STORE_LOCAL  | u8       | Store stack top into local variable  |
-| OP_ADD          | —        | Add two top stack values             |
-| OP_SUB          | —        | Subtract two top stack values        |
-| OP_MUL          | —        | Multiply two top stack values        |
-| OP_DIV          | —        | Divide two top stack values          |
-| OP_CMP_EQ       | —        | Compare equality                     |
-| OP_CMP_LT       | —        | Compare less-than                    |
-| OP_JMP          | i16      | Unconditional jump (relative)        |
-| OP_JMP_FALSE    | i16      | Jump if condition is false           |
-| OP_RET          | —        | Return from function                 |
-| OP_CALL         | u8       | Call function by index               |
+| Hex | Opcode    | Arg      | Description     |
+|-----|-----------|----------|-----------------|
+| 00  | nop       |          |                 |
+| 01  | move      | RA RB    | RA=RB           |
+| 20  | goto8     | KA       | PC+=KA          |
+| 21  | goto16    | KA       | PC+=KA          |
+| 22  | if-eq     | RA RB RC | if RA==RB: goto |
+| 23  | if-lt     | RA RB RC | if RA<RB: goto  |
+| 24  | if-le     | RA RB RC | if RA>=RB: goto |
+| 40  | add-i32   | RA RB RC | 
+| 41  | sub-i32   | RA RB RC |
+| 42  | mul-i32   | RA RB RC |
+| 43  | div-i32   | RA RB RC |
+| 44  | add-i64   | RA RB RC |
+| 45  | sub-i64   | RA RB RC |
+| 46  | mul-i64   | RA RB RC |
+| 47  | div-i64   | RA RB RC |
+| 80  | const-i32 | RA KB    | RA=CONSTANT(K)  |
+| 81  | const-i64 | RA KB    | RA=CONSTANT(K)  |
+| 82  | const-f32 | RA KB    | RA=CONSTANT(K)  |
+| 83  | const-f64 | RA KB    | RA=CONSTANT(K)  |
+| 84  | const-ref | RA KB    | RA=CONSTANT(K)  |

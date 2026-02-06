@@ -10,8 +10,5 @@ VM_Context::VM_Context() {
     stack.SF_max = 256;
     stack.stack_ptr = (ArcherStackFrame*)malloc(stack.SF_max * sizeof(ArcherStackFrame));
 
-    // Initialize argument stack
-    stack.arg_stack.size = 256;
-    stack.arg_stack.data = (Socket*)malloc(stack.arg_stack.size * sizeof(Socket));
 }
 

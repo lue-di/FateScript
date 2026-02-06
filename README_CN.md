@@ -1,0 +1,2 @@
+# FateScript
+Archer是FateScript的mini版本，是最简单的设计
