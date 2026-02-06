@@ -11,14 +11,15 @@
 | 0xC0–0xFF  | 预留 |
 
 
-| Hex | Opcode    | Arg      | Description     |
-|-----|-----------|----------|-----------------|
-| 00  | nop       |          |                 |
-| 01  | move      | RA RB    | RA=RB           |
-| 20  | goto8     | KA       | PC+=KA          |
-| 21  | goto16    | KA       | PC+=KA          |
+| Hex | Opcode    | Arg      | Description    |
+|-----|-----------|----------|----------------|
+| 00  | nop       |          |                |
+| 01  | move      | RA RB    | RA=RB          |
+| 02  | return    |          |                |
+| 20  | goto8     | KA       | PC+=KA         |
+| 21  | goto16    | KA       | PC+=KA         |
 | 22  | if-eq     | RA RB RC | if RA==RB: goto |
-| 23  | if-lt     | RA RB RC | if RA<RB: goto  |
+| 23  | if-lt     | RA RB RC | if RA<RB: goto |
 | 24  | if-le     | RA RB RC | if RA>=RB: goto |
 | 40  | add-i32   | RA RB RC | 
 | 41  | sub-i32   | RA RB RC |
@@ -28,8 +29,10 @@
 | 45  | sub-i64   | RA RB RC |
 | 46  | mul-i64   | RA RB RC |
 | 47  | div-i64   | RA RB RC |
-| 80  | const-i32 | RA KB    | RA=CONSTANT(K)  |
-| 81  | const-i64 | RA KB    | RA=CONSTANT(K)  |
-| 82  | const-f32 | RA KB    | RA=CONSTANT(K)  |
-| 83  | const-f64 | RA KB    | RA=CONSTANT(K)  |
-| 84  | const-ref | RA KB    | RA=CONSTANT(K)  |
+| 80  | const-i32 | RA K     | RA=K           |
+| 81  | const-i64 | RA K     | RA=K           |
+| 82  | const-f32 | RA K     | RA=K           |
+| 83  | const-f64 | RA K     | RA=K           |
+| 84  | const-ref | RA K     | RA=K           |
+
+

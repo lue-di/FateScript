@@ -11,4 +11,6 @@ add_executable(vm
         src/VM.h
         src/OpCode.h
         src/VM_Context.cpp
-        src/VM_Context.h)
+        src/VM_Context.h
+        src/Interpters/bytecodeinterpter.cpp
+        src/Interpters/bytecodeinterpter.h)

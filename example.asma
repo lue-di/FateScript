@@ -1,0 +1,6 @@
+# Example ArcherScript program
+
+int square(int);# 传参传到R0
+		0: const-i32 1 10  # HEX
+		1: mul-i32 2 0 0
+		2: return 2 3
